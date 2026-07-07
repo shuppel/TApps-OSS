@@ -1,0 +1,20 @@
+{
+  "name": "taco-text",
+  "collaborators": [
+    "TACo Team"
+  ],
+  "description": "Text processing utilities for TACo WASM library",
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taco-systems/taco"
+  },
+  "files": [
+    "taco_text_bg.wasm",
+    "taco_text.js",
+    "taco_text.d.ts"
+  ],
+  "main": "taco_text.js",
+  "types": "taco_text.d.ts"
+}

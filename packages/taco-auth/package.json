@@ -1,0 +1,35 @@
+{
+  "name": "@shared/auth",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./components/*": {
+      "types": "./src/components/*.tsx",
+      "default": "./src/components/*.tsx"
+    },
+    "./stores/*": {
+      "types": "./src/stores/*.ts",
+      "default": "./src/stores/*.ts"
+    }
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.12",
+    "jose": "^6.2.3",
+    "idb-keyval": "^6.2.2",
+    "@shared/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@shared/config": "workspace:*"
+  }
+}

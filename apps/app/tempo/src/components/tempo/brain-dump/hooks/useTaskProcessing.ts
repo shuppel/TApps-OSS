@@ -1,0 +1,122 @@
+// /features/brain-dump/hooks/useTaskProcessing.ts
+import { createSignal } from 'solid-js';
+import { brainDumpService } from '../services/brain-dump-services';
+import type { ProcessedStory } from '../../lib/types';
+import type { ErrorDetails } from '../types';
+import { logger } from '@shared/auth';
+
+const log = logger.create('BrainDump');
+
+export function useTaskProcessing() {
+  const [processedStories, setProcessedStories] = createSignal<ProcessedStory[]>([]);
+  const [isProcessing, setIsProcessing] = createSignal(false);
+  const [processingStep, setProcessingStep] = createSignal<string>('');
+  const [processingProgress, setProcessingProgress] = createSignal(0);
+  const [error, setError] = createSignal<ErrorDetails | null>(null);
+
+  const processTasks = async (tasks: string, _shouldRetry = false) => {
+    setIsProcessing(true);
+    setProcessingStep('Analyzing tasks...');
+    setProcessingProgress(20);
+    setError(null);
+
+    try {
+      const taskList = tasks.split('\n').filter((task) => task.trim());
+
+      if (taskList.length === 0) {
+        throw new Error('Please enter at least one task');
+      }
+
+      setProcessingStep('Processing with AI...');
+      setProcessingProgress(40);
+
+      const data = await brainDumpService.processTasks(taskList);
+
+      setProcessingStep('Organizing stories...');
+      setProcessingProgress(80);
+
+      // Validate the response structure
+      if (!data.stories || !Array.isArray(data.stories)) {
+        log.error('Invalid response structure: ' + JSON.stringify(data));
+        throw new Error('Invalid response format: missing stories array');
+      }
+
+      // Validate each story has the required fields
+      const invalidStories = data.stories.filter((story: ProcessedStory) => {
+        return !story.title || !story.tasks || !Array.isArray(story.tasks);
+      });
+
+      if (invalidStories.length > 0) {
+        log.error('Invalid stories found: ' + JSON.stringify(invalidStories));
+        throw new Error('Some stories are missing required fields');
+      }
+
+      setProcessedStories(data.stories);
+
+      setProcessingProgress(100);
+      setProcessingStep('Complete!');
+
+      return data.stories;
+    } catch (error) {
+      log.error('Failed to process tasks: ' + String(error));
+
+      let errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
+      const errorCode = 'UNKNOWN_ERROR';
+      let errorDetails = error;
+
+      // Error handling logic
+      if (error instanceof Error && typeof error.message === 'string') {
+        try {
+          if (error.message.includes('Details:')) {
+            const [message, details] = error.message.split('\n\nDetails:');
+            try {
+              const parsedDetails = JSON.parse(details);
+              errorDetails = parsedDetails;
+              if (parsedDetails.response) {
+                try {
+                  const parsedResponse = JSON.parse(parsedDetails.response);
+                  errorDetails = {
+                    ...parsedDetails,
+                    response: parsedResponse,
+                  };
+                } catch {
+                  // Keep the original response if parsing fails
+                }
+              }
+            } catch {
+              errorDetails = details.trim();
+            }
+            errorMessage = message.trim();
+          }
+        } catch {
+          errorDetails = error.message;
+        }
+      }
+
+      setError({
+        message: errorMessage,
+        code: errorCode,
+        details: errorDetails,
+      });
+      setProcessingStep('Error occurred');
+      setProcessingProgress(0);
+      throw error;
+    } finally {
+      setTimeout(() => {
+        setIsProcessing(false);
+        setProcessingProgress(0);
+        setProcessingStep('');
+      }, 1000);
+    }
+  };
+
+  return {
+    processTasks,
+    processedStories,
+    isProcessing,
+    processingStep,
+    processingProgress,
+    error,
+    setError,
+  };
+}

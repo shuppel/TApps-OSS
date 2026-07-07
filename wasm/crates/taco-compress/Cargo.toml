@@ -1,0 +1,33 @@
+[package]
+name = "taco-compress"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Compression utilities for TACo WASM library"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+taco-core = { path = "../taco-core" }
+wasm-bindgen = { workspace = true }
+js-sys = { workspace = true }
+serde = { workspace = true }
+serde-wasm-bindgen = { workspace = true }
+thiserror = { workspace = true }
+console_error_panic_hook = { workspace = true }
+
+# Compression
+zstd = { version = "0.13", default-features = false, features = ["wasm"] }
+brotli = { version = "6.0", default-features = false, features = ["std"] }
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3.41"
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
+
+[package.metadata.wasm-pack.profile.dev]
+wasm-opt = false

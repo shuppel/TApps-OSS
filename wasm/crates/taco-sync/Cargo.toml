@@ -1,0 +1,65 @@
+[package]
+name = "taco-sync"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Sync utilities for TACo WASM library"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+taco-core = { path = "../taco-core" }
+taco-compress = { path = "../taco-compress" }
+wasm-bindgen = { workspace = true }
+js-sys = { workspace = true }
+serde = { workspace = true }
+serde-wasm-bindgen = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+console_error_panic_hook = { workspace = true }
+
+# Time handling (WASM-compatible)
+chrono = { version = "0.4", features = ["wasmbind", "serde"] }
+
+# Collections
+indexmap = { version = "2.2", features = ["serde"] }
+
+# Async trait support
+async-trait = "0.1"
+
+# WASM futures bridge
+wasm-bindgen-futures = { workspace = true }
+
+# Web APIs (IndexedDB, localStorage, etc.)
+[dependencies.web-sys]
+version = "0.3.68"
+features = [
+  "console",
+  "IdbFactory",
+  "IdbDatabase",
+  "IdbObjectStore",
+  "IdbTransaction",
+  "IdbRequest",
+  "IdbCursor",
+  "IdbCursorWithValue",
+  "IdbIndex",
+  "IdbKeyRange",
+  "IdbOpenDbRequest",
+  "IdbVersionChangeEvent",
+  "Storage",
+  "Window",
+  "Event",
+  "EventTarget",
+  "DomStringList",
+]
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3.41"
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
+
+[package.metadata.wasm-pack.profile.dev]
+wasm-opt = false

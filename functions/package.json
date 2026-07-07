@@ -1,0 +1,12 @@
+{
+  "name": "@taco/functions",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jose": "^6.2.3",
+    "resend": "^6.12.2",
+    "stripe": "^20.4.1",
+    "zod": "^3.25.76"
+  }
+}

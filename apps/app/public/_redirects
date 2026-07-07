@@ -1,0 +1,6 @@
+# Redirect non-www to www
+# Note: These are handled at DNS level, not via _redirects
+# Cloudflare Pages only allows relative URLs in _redirects
+
+# SPA fallback - all routes to index.html (only for client-side routing)
+/* /index.html 200

@@ -1,0 +1,45 @@
+{
+  "name": "@apps/app",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.12",
+    "@tanstack/solid-router": "^1.170.16",
+    "@kobalte/core": "^0.13.11",
+    "@shared/core": "workspace:*",
+    "@shared/ui": "workspace:*",
+    "@shared/auth": "workspace:*",
+    "@shared/sync": "workspace:*",
+    "@shared/wasm": "workspace:*",
+    "@shared/api-client": "workspace:*",
+    "date-fns": "^4.1.0",
+    "nanoid": "^5.1.9",
+    "zod": "^3.25.76",
+    "phosphor-solid": "^1.1.5",
+    "loglevel": "^1.9.2"
+  },
+  "devDependencies": {
+    "@shared/config": "workspace:*",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.2",
+    "vite-plugin-solid": "^2.11.12",
+    "vite-plugin-pwa": "^1.2.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-solid": "^0.14.5",
+    "prettier": "^3.8.3",
+    "@eslint/js": "^9.39.4",
+    "@typescript-eslint/eslint-plugin": "^8.59.0",
+    "@typescript-eslint/parser": "^8.59.0"
+  }
+}

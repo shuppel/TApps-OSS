@@ -1,0 +1,45 @@
+// Save this as test-apis.http and run with VS Code REST Client
+// Or use curl commands below
+
+### Test Stripe Prices API (Staging/Preview)
+GET https://your-preview-url.pages.dev/api/billing/prices
+
+### Test Stripe Checkout (Staging)
+POST https://your-preview-url.pages.dev/api/billing/checkout
+Content-Type: application/json
+Authorization: Bearer YOUR_TEST_JWT_TOKEN
+
+{
+  "priceId": "price_test_xxx",
+  "successUrl": "https://your-preview-url.pages.dev/settings",
+  "cancelUrl": "https://your-preview-url.pages.dev/pricing"
+}
+
+### Test Webhook (Local only - use Stripe CLI)
+POST http://localhost:8787/api/billing/webhook
+Stripe-Signature: whsec_xxx
+Content-Type: application/json
+
+{
+  "type": "checkout.session.completed",
+  "data": { "object": { "id": "cs_test_xxx" } }
+}
+
+### Test Other APIs
+### O*NET (if you have the endpoint)
+GET https://your-preview-url.pages.dev/api/onet?keyword=software
+
+### BLS API
+GET https://your-preview-url.pages.dev/api/labor-market?occupation=15-1252
+
+### News API
+GET https://your-preview-url.pages.dev/api/news
+
+### AI API (if enabled)
+POST https://your-preview-url.pages.dev/api/ai/resume
+Content-Type: application/json
+Authorization: Bearer YOUR_TEST_JWT_TOKEN
+
+{
+  "resumeText": "Software engineer with 5 years experience..."
+}

@@ -1,0 +1,54 @@
+/* TEAM */
+Creator: Thoughtful App Co.
+Site: https://www.thoughtfulapp.co
+Location: Earth
+
+/* THANKS */
+Built with love for humans who deserve better apps.
+Special thanks to the ADHD community for inspiring Tempo.
+
+/* SITE */
+Last update: 2026-04-03
+Language: English
+Standards: HTML5, CSS3, ES2024
+Framework: SolidJS
+Architecture: PWA (Progressive Web App)
+Hosting: Cloudflare Pages
+Analytics: Simple Analytics (privacy-first)
+
+/* PHILOSOPHY */
+- Apps should work for humans, not exploit them
+- Privacy is a right, not a feature
+- Your data belongs to you
+- Offline-first means always available
+- No dark patterns, ever
+
+/* TECH STACK */
+Frontend: SolidJS, TypeScript
+Styling: CSS-in-JS
+Storage: IndexedDB, localStorage
+Backend: Cloudflare Workers
+Database: Supabase (optional sync)
+Auth: Supabase Auth (optional)
+AI: Anthropic Claude (for app features)
+
+/* APPS */
+Tempo - ADHD Task Master
+Tenure - Career Companion
+Brain Gate - Distraction Blocking
+Echoprax - Boutique Fitness
+Nurture - Relationship Manager
+Celander - Social Scheduling
+JustInCase - Small Claims Helper
+Paper Trail - News Changelog
+Manifest - Intentional Dating
+LoL - Gamified Chores
+
+/* CONTACT */
+Website: https://www.thoughtfulapp.co
+Feedback: In-app feedback forms
+
+/* FOR BOTS */
+robots.txt: https://www.thoughtfulapp.co/robots.txt
+sitemap.xml: https://www.thoughtfulapp.co/sitemap.xml
+llms.txt: https://www.thoughtfulapp.co/llms.txt

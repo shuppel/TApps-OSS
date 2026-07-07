@@ -1,0 +1,26 @@
+{
+  "name": "Nurture - Relationship Manager",
+  "short_name": "Nurture",
+  "description": "Cultivate meaningful relationships. Track your connections across Dunbar layers and never let important relationships fade.",
+  "start_url": "/nurture",
+  "scope": "/nurture",
+  "display": "standalone",
+  "background_color": "#0D1117",
+  "theme_color": "#059669",
+  "orientation": "any",
+  "categories": ["lifestyle", "social"],
+  "icons": [
+    {
+      "src": "/icons/taco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/taco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

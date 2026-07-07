@@ -1,0 +1,25 @@
+{
+  "name": "@shared/config",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./vite": "./vite.base.ts",
+    "./tsconfig": "./tsconfig.base.json",
+    "./eslint": "./eslint.base.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@typescript-eslint/eslint-plugin": "^8.59.0",
+    "@typescript-eslint/parser": "^8.59.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-solid": "^0.14.5",
+    "prettier": "^3.8.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.2",
+    "vite-plugin-pwa": "^1.2.0",
+    "vite-plugin-solid": "^2.11.12"
+  }
+}

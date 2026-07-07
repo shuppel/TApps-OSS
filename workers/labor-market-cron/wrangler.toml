@@ -1,0 +1,50 @@
+# Labor Market Cron Worker
+#
+# Scheduled worker that fetches BLS (Bureau of Labor Statistics) data daily
+# and caches it in D1 for the Labor Market API. This prevents each user from
+# hitting the BLS API directly (limited to 500 requests/day).
+#
+# Schedule: 5am EST (10am UTC) on weekdays only
+# Fetches: Unemployment rate, employment figures, JOLTS data, CPI inflation
+#
+# Documentation: docs/tenure/testing/LABOR_MARKET_TESTING.md
+
+name = "taco-labor-market-cron"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Scheduled trigger - 5am EST (10am UTC) on weekdays (Mon-Fri)
+# Cron format: minute hour day-of-month month day-of-week
+# Day of week: 1-5 = Monday-Friday
+[triggers]
+crons = ["0 10 * * 1-5"]
+
+# =============================================================================
+# STAGING (default)
+# =============================================================================
+
+[[d1_databases]]
+binding = "BILLING_DB"
+database_name = "taco-billing-staging"
+database_id = "YOUR_BILLING_DB_ID"
+
+[vars]
+TACO_ENV = "staging"
+
+# =============================================================================
+# PRODUCTION
+# =============================================================================
+
+[env.production]
+
+[[env.production.d1_databases]]
+binding = "BILLING_DB"
+database_name = "taco-billing"
+database_id = "YOUR_PROD_BILLING_DB_ID"
+
+[env.production.vars]
+TACO_ENV = "production"
+
+# Note: BLS_API_KEY must be set via wrangler secret:
+# wrangler secret put BLS_API_KEY
+# wrangler secret put BLS_API_KEY --env production

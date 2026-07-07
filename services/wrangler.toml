@@ -1,0 +1,26 @@
+name = "taco-api"
+main = "src/index.ts"
+compatibility_date = "2026-05-19"
+
+# Environment variables (set via wrangler secret or .dev.vars)
+[vars]
+TACO_ENV = "staging"
+API_BASE = "https://api.example.com"
+
+# D1 Databases — replace IDs with your own after creating them via:
+#   wrangler d1 create taco-auth-dev
+#   wrangler d1 create taco-billing-dev
+[[d1_databases]]
+binding = "TACO_AUTH_DB"
+database_name = "taco-auth-staging"
+database_id = "YOUR_AUTH_DB_ID"
+
+[[d1_databases]]
+binding = "TACO_BILLING_DB"
+database_name = "taco-billing-staging"
+database_id = "YOUR_BILLING_DB_ID"
+
+# KV Namespaces (if any)
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "..."

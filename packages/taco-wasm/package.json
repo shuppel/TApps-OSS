@@ -1,0 +1,22 @@
+{
+  "name": "@shared/wasm",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "files": ["wasm/", "src/"],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "cp -r wasm/* dist/",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@shared/config": "workspace:*"
+  }
+}

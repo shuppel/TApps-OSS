@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+.env
+.env.local
+.env.*.local
+
+# Wrangler
+.dev.vars
+.dev.vars.*
+.wrangler/
+wrangler.toml.backup
+
+# Development artifacts
+dev-dist/
+
+# Editor / tooling artifacts
+.claude/
+.zap/
+.idea/
+.vscode/
+*.swp
+
+# Rust / WASM build artifacts
+wasm/target/
+wasm/Cargo.lock
+wasm/pkg/
+# public/wasm/pkg/

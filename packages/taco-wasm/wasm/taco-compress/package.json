@@ -1,0 +1,24 @@
+{
+  "name": "taco-compress",
+  "type": "module",
+  "collaborators": [
+    "TACo Team"
+  ],
+  "description": "Compression utilities for TACo WASM library",
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taco-systems/taco"
+  },
+  "files": [
+    "taco_compress_bg.wasm",
+    "taco_compress.js",
+    "taco_compress.d.ts"
+  ],
+  "main": "taco_compress.js",
+  "types": "taco_compress.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

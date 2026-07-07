@@ -1,0 +1,65 @@
+{
+  "name": "@taco/wasm",
+  "version": "0.1.0",
+  "description": "WASM library for TACo - Core utilities, text processing, compression, PDF extraction, search, and sync",
+  "main": "pkg/taco_core.js",
+  "types": "pkg/taco_core.d.ts",
+  "files": [
+    "pkg/",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "./build.sh",
+    "build:dev": "./build.sh --dev",
+    "test": "wasm-pack test --headless --chrome",
+    "test:node": "wasm-pack test --node",
+    "clean": "rm -rf pkg/ target/",
+    "prepare": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taco-systems/taco.git",
+    "directory": "wasm"
+  },
+  "keywords": [
+    "wasm",
+    "webassembly",
+    "rust",
+    "text-processing",
+    "pdf",
+    "search",
+    "sync",
+    "compression"
+  ],
+  "author": "TACo Team",
+  "license": "MIT OR Apache-2.0",
+  "devDependencies": {
+    "wasm-pack": "^0.12.1"
+  },
+  "exports": {
+    "./core": {
+      "import": "./pkg/taco_core.js",
+      "types": "./pkg/taco_core.d.ts"
+    },
+    "./text": {
+      "import": "./pkg/taco_text.js",
+      "types": "./pkg/taco_text.d.ts"
+    },
+    "./compress": {
+      "import": "./pkg/taco_compress.js",
+      "types": "./pkg/taco_compress.d.ts"
+    },
+    "./pdf": {
+      "import": "./pkg/taco_pdf.js",
+      "types": "./pkg/taco_pdf.d.ts"
+    },
+    "./search": {
+      "import": "./pkg/taco_search.js",
+      "types": "./pkg/taco_search.d.ts"
+    },
+    "./sync": {
+      "import": "./pkg/taco_sync.js",
+      "types": "./pkg/taco_sync.d.ts"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+# Accountability Cron Worker
+#
+# Scheduled worker that checks for stale device heartbeats and notifies
+# accountability buddies when extensions appear to be deleted.
+#
+# Schedule: Runs every hour
+# Documentation: docs/operations/ACCOUNTABILITY_INFRASTRUCTURE.md
+
+name = "taco-accountability-cron"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Scheduled triggers
+# - Hourly: Check for deleted extensions
+# - Daily 9 AM UTC: Generate daily usage reports
+# - Weekly Sunday 9 AM UTC: Generate weekly usage reports
+# - Daily midnight UTC: Update streaks
+# - Weekly Sunday midnight: Cleanup old data
+[triggers]
+crons = [
+  "0 * * * *",           # Hourly: deletion detection
+  "0 9 * * *",           # Daily at 9 AM UTC: daily reports
+  "0 9 * * 0",           # Weekly Sunday at 9 AM UTC: weekly reports
+  "0 0 * * *",           # Daily at midnight UTC: streak updates
+  "0 0 * * 0",           # Weekly Sunday at midnight UTC: cleanup
+]
+
+# =============================================================================
+# STAGING (default)
+# =============================================================================
+
+[[d1_databases]]
+binding = "AUTH_DB"
+database_name = "taco-auth-staging"
+database_id = "YOUR_AUTH_DB_ID"
+
+[[d1_databases]]
+binding = "BILLING_DB"
+database_name = "taco-billing-staging"
+database_id = "YOUR_BILLING_DB_ID"
+
+[vars]
+TACO_ENV = "staging"
+
+# =============================================================================
+# PRODUCTION
+# =============================================================================
+
+[env.production]
+
+[[env.production.d1_databases]]
+binding = "AUTH_DB"
+database_name = "taco-auth"
+database_id = "YOUR_PROD_AUTH_DB_ID"
+
+[[env.production.d1_databases]]
+binding = "BILLING_DB"
+database_name = "taco-billing"
+database_id = "YOUR_PROD_BILLING_DB_ID"
+
+[env.production.vars]
+TACO_ENV = "production"
+
+# Note: RESEND_API_KEY must be set via wrangler secret:
+# wrangler secret put RESEND_API_KEY --env production

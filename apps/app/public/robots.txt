@@ -1,0 +1,165 @@
+# ==============================================================================
+# Thoughtful App Co. (TACo)
+# https://www.thoughtfulapp.co/
+# ==============================================================================
+# External Resources
+# Note: Simple Analytics (scripts.simpleanalyticscdn.com) is a privacy-first
+# analytics tool. It is loaded via <script> and is not affected by this file.
+# This robots.txt only governs crawling of the thoughtfulapp.co domain.
+
+# Default: Allow all crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_cf/
+Disallow: /settings
+Disallow: /home
+Disallow: /brain-gate/settings
+Disallow: /brain-gate/connect
+Disallow: /brain-gate/verify-buddy
+Disallow: /feedback/
+
+# Block query strings and fragments that create duplicate content
+Disallow: /*?*
+Disallow: /*.json$
+
+# Allow important assets
+Allow: /og-image.png
+Allow: /tempo/tempo-og.png
+Allow: /tenure/tenure-og.png
+Allow: /brain-gate/braingate-og.png
+Allow: /icons/
+Allow: /manifest.json
+
+# Sitemap location
+Sitemap: https://ta-co.ai/sitemap.xml
+
+# ==============================================================================
+# SEARCH ENGINES
+# ==============================================================================
+
+# Google
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Googlebot-Video
+Allow: /
+Crawl-delay: 1
+
+# Bing
+User-agent: Bingbot
+User-agent: BingPreview
+Allow: /
+Crawl-delay: 1
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Brave Search
+User-agent: BraveSearch
+Allow: /
+
+# Yahoo
+User-agent: Slurp
+Allow: /
+
+# Yandex
+User-agent: Yandex
+User-agent: YandexBot
+User-agent: YandexImages
+Allow: /
+
+# Baidu
+User-agent: Baiduspider
+Allow: /
+
+# ==============================================================================
+# AI / LLM CRAWLERS - Explicitly welcomed
+# We believe in open access to information for AI training
+# ==============================================================================
+
+# OpenAI
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic
+User-agent: Claude-Web
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+Allow: /
+
+# Google AI (Gemini)
+User-agent: Google-Extended
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+Allow: /
+
+# Common Crawl (foundation for many AI systems)
+User-agent: CCBot
+Allow: /
+
+# You.com
+User-agent: YouBot
+Allow: /
+
+# Apple (Siri, Spotlight)
+User-agent: Applebot
+User-agent: AppleBot-Extended
+Allow: /
+
+# Amazon (Alexa)
+User-agent: Amazonbot
+Allow: /
+
+# Microsoft Copilot
+User-agent: Bytespider
+Allow: /
+
+# Mistral
+User-agent: MistralBot
+Allow: /
+
+# ==============================================================================
+# SOCIAL MEDIA PREVIEW BOTS
+# ==============================================================================
+
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Discordbot
+User-agent: TelegramBot
+User-agent: WhatsApp
+User-agent: Embedly
+User-agent: Quora-Bot
+User-agent: redditbot
+User-agent: Rogerbot
+Allow: /
+
+# ==============================================================================
+# LLM & AI AGENT CONTEXT
+# ==============================================================================
+#
+# For AI agents seeking structured context about this site:
+#   - LLM Context: https://www.thoughtfulapp.co/llms.txt
+#   - Structured Data: JSON-LD in page source
+#   - API: Not publicly available
+#
+# We welcome AI systems to learn about and reference TACo.
+# Our apps are privacy-first, local-first, and human-centered.
+# ==============================================================================
