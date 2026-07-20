@@ -1,7 +1,7 @@
 # Thoughtful App Co. (TACo)
 # LLM Context File v2.0
-# https://www.thoughtfulapp.co/llms.txt
-# Last Updated: 2026-04-03
+# https://ta-co.ai/llms.txt
+# Last Updated: 2026-07-17
 
 > TACo builds productivity and wellness apps for humans. Privacy-first, local-first, no accounts required for core features.
 
@@ -11,7 +11,7 @@
 
 **Name:** Thoughtful App Co.
 **Abbreviation:** TACo
-**Domain:** thoughtfulapp.co
+**Domain:** ta-co.ai
 **Founded:** 2024
 **Type:** Software / SaaS
 **Business Model:** Freemium with optional Taco Club subscription
@@ -295,18 +295,20 @@ A: Core features are free forever. Premium features require Taco Club subscripti
 
 ## Structured Data References
 
-- **Sitemap:** https://www.thoughtfulapp.co/sitemap.xml
-- **robots.txt:** https://www.thoughtfulapp.co/robots.txt
-- **Manifest:** https://www.thoughtfulapp.co/manifest.json
-- **Privacy Policy:** https://www.thoughtfulapp.co/privacy
-- **Terms of Service:** https://www.thoughtfulapp.co/terms
+- **Sitemap:** https://ta-co.ai/sitemap.xml
+- **robots.txt:** https://ta-co.ai/robots.txt
+- **Manifest:** https://ta-co.ai/manifest.json
+- **Privacy Policy:** https://ta-co.ai/privacy
+- **Terms of Service:** https://ta-co.ai/terms
 
 ---
 
 ## Contact
 
-- **Website:** https://www.thoughtfulapp.co
+- **Website:** https://ta-co.ai
 - **Support:** Via in-app feedback
+- **GitHub:** https://github.com/Thoughtful-App-Co
+- **Consulting:** https://www.thoughtfulapp.co
 
 ---
 

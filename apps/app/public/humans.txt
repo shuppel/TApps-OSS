@@ -1,6 +1,6 @@
 /* TEAM */
 Creator: Thoughtful App Co.
-Site: https://www.thoughtfulapp.co
+Site: https://ta-co.ai
 Location: Earth
 
 /* THANKS */
@@ -8,7 +8,7 @@ Built with love for humans who deserve better apps.
 Special thanks to the ADHD community for inspiring Tempo.
 
 /* SITE */
-Last update: 2026-04-03
+Last update: 2026-07-17
 Language: English
 Standards: HTML5, CSS3, ES2024
 Framework: SolidJS
@@ -45,10 +45,11 @@ Manifest - Intentional Dating
 LoL - Gamified Chores
 
 /* CONTACT */
-Website: https://www.thoughtfulapp.co
+Website: https://ta-co.ai
+Corporate: https://www.thoughtfulapp.co
 Feedback: In-app feedback forms
 
 /* FOR BOTS */
-robots.txt: https://www.thoughtfulapp.co/robots.txt
-sitemap.xml: https://www.thoughtfulapp.co/sitemap.xml
-llms.txt: https://www.thoughtfulapp.co/llms.txt
+robots.txt: https://ta-co.ai/robots.txt
+sitemap.xml: https://ta-co.ai/sitemap.xml
+llms.txt: https://ta-co.ai/llms.txt

@@ -1,11 +1,11 @@
 # ==============================================================================
 # Thoughtful App Co. (TACo)
-# https://www.thoughtfulapp.co/
+# https://ta-co.ai
 # ==============================================================================
 # External Resources
 # Note: Simple Analytics (scripts.simpleanalyticscdn.com) is a privacy-first
 # analytics tool. It is loaded via <script> and is not affected by this file.
-# This robots.txt only governs crawling of the thoughtfulapp.co domain.
+# This robots.txt only governs crawling of the ta-co.ai domain.
 
 # Default: Allow all crawlers
 User-agent: *
@@ -156,7 +156,7 @@ Allow: /
 # ==============================================================================
 #
 # For AI agents seeking structured context about this site:
-#   - LLM Context: https://www.thoughtfulapp.co/llms.txt
+#   - LLM Context: https://ta-co.ai/llms.txt
 #   - Structured Data: JSON-LD in page source
 #   - API: Not publicly available
 #
